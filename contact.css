@@ -1,0 +1,153 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Roboto', sans-serif;
+}
+body {
+    background-image: url('https://img.freepik.com/premium-photo/abstract-purple-red-background-with-subtle-flowers-rangoli-pattern_1097558-6948.jpg');
+}
+.form-card1 {
+    background-image: linear-gradient(#64ffda 0%, #64ffda 100%);
+    border-radius: 10px; /* Adjusted border radius */
+    transition: all 0.3s;
+    max-width: 600px; /* Increased max width to control size */
+    margin: 2em auto; /* Center the form on the page */
+    padding: 2em; /* Increased padding for more space */
+}
+
+.form-card2 {
+    border-radius: 0;
+    transition: all 0.2s;
+}
+
+.form {
+    padding: 55px;
+    display: flex;
+    flex-direction: column;
+    align-self: center;
+    gap: 15px; /* Increased gap between form fields */
+    background-color: #0a0a0a;
+    border-radius: 20px; /* Ensures corners are rounded */
+}
+
+.form-heading {
+    text-align: center;
+    color: #64ffda;
+    font-size: 1.8em; /* Increased font size */
+    margin-bottom: 1.5em; /* Adjusted margin */
+}
+
+.form-field {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5em;
+    border-radius: 10px;
+    padding: 1em; /* Increased padding for input fields */
+    border: none;
+    outline: none;
+    color: rgb(15, 14, 14);
+    background-color: #f7f5f5;
+    box-shadow: inset 2px 5px 10px rgb(5, 5, 5);
+}
+
+.input-field {
+    background: none;
+    border: none;
+    outline: none;
+    width: 100%;
+    color: #060606;
+    font-size: 1em; /* Increased font size for input fields */
+}
+
+.sendMessage-btn {
+    cursor: pointer;
+    margin-bottom: 2em; /* Adjusted margin */
+    padding: 1em; /* Decreased padding for button */
+    border-radius: 10px;
+    border: none;
+    outline: none;
+    background-color: transparent;
+    color: #64ffda;
+    font-weight: bold;
+    outline: 2px solid #64ffda;
+    transition: all ease-in-out 0.3s;
+    font-size: 0.9em; /* Decreased font size for button */
+}
+    
+.sendMessage-btn:hover {
+    background-color: #64ffda;
+    color: #000;
+    cursor: pointer;
+    box-shadow: inset 2px 5px 10px rgb(5, 5, 5);
+}
+
+.form-card1:hover {
+    box-shadow: 0px 0px 30px 1px rgba(100, 255, 218, 0.3);
+}
+
+.form-card2:hover {
+    transform: scale(0.98);
+    border-radius: 20px;
+}
+header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: 20px;
+    background: rgba(0, 0, 0, 0.7);
+    z-index: 1000;
+}
+header .navbar {
+    display: flex;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+    justify-content: space-between;
+}
+.navbar .logo {
+    color: #fff;
+    font-size: 2.1rem;
+    font-weight: 600;
+}
+.navbar .logo span {
+    color: #c06B3E;
+}
+.navbar .menu-links {
+    display: flex;
+    gap: 40px;
+}
+.navbar a {
+    color: #fff;
+    text-decoration: none;
+    transition: 0.2s ease;
+}
+.navbar a:hover {
+    color: rgba(26, 226, 159, 0.733);
+}
+section {
+    padding: 100px 20px;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    background-size: cover;
+}
+@media screen and (max-width: 900px) {
+    .navbar .menu-links {
+        position: fixed;
+        left: -260px;
+        top: 0;
+        flex-direction: column;
+        width: 260px;
+        height: 100vh;
+        background: #fff;
+        padding: 70px 40px 0;
+    }
+    .navbar a {
+        color: #000;
+    }
+}

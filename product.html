@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Café Product Page</title>
+    <link rel="stylesheet" href="product.css"> <!-- Link to the CSS file -->
+</head>
+<body>
+
+    <header>
+        <form action="/product" method="POST"></form>
+        <nav class="navbar">
+            <a href="homepage.html" class="logo">Coffee<span>.</span></a>
+            <ul class="menu-links">
+                <li><a href="homepage.html">Home</a></li>
+                <li><a href="product.html">Testimonials</a></li>
+                <li><a href="aboutus.html">About Us</a></li>
+                <li><a href="contact.html">Contact Us</a></li>
+                <li><a href="Loginform.html">Login</a></li>
+                <li><a href="register.html">signup</a></li>
+            </ul>
+        </nav>
+    </header>
+    <div class="product">
+        <div class="heading">
+            <h1>Explore the coffee</h1>
+            <h3>&mdash;Menu&mdash;</h3>
+        </div>
+
+        <!-- Coffee Item 1 -->
+        <div class="coffee-items">
+            <img src="c1.jpg" alt="Ristretto">
+            <div class="details">
+                <div class="details-sub">
+                    <h5>Ristretto</h5>
+                </div>
+                <p>A "short shot" of espresso made with less water, resulting in a more concentrated and intense flavor.</p>
+                <button onclick="location.href='ristretto.html'">Explore</button>
+            </div>
+        </div>
+
+        <!-- Coffee Item 2 -->
+        <div class="coffee-items">
+            <img src="c2.jpg" alt="Espresso">
+            <div class="details">
+                <div class="details-sub">
+                    <h5>Espresso</h5>
+                </div>
+                <p>A strong and concentrated coffee made by forcing hot water through finely-ground coffee beans. It's the base for many other coffee drinks.</p>
+                <button onclick="location.href='expresso.html'">Explore</button>
+            </div>
+        </div>
+
+        <!-- Coffee Item 3 -->
+        <div class="coffee-items">
+            <img src="c4.webp" alt="Latte">
+            <div class="details">
+                <div class="details-sub">
+                    <h5>Latte</h5>
+                </div>
+                <p>An espresso cut with an equal amount of warm milk to reduce the acidity.</p>
+                <button onclick="location.href='latte.html'">Explore</button>
+            </div>
+        </div>
+    
+        <!-- Coffee Item 4 -->
+        <div class="coffee-items">
+            <img src="c3.webp" alt="Cortado">
+            <div class="details">
+                <div class="details-sub">
+                    <h5>Cortado</h5>
+                </div>
+                <p>A coffee drink made with one-third espresso and two-thirds steamed milk, topped with a small amount of milk foam.</p>
+                <button onclick="location.href='cortado.html'">Explore</button>
+            </div>
+        </div>
+
+        <!-- Coffee Item 5 -->
+        <div class="coffee-items">
+            <img src="c5.jpeg" alt="Cappuccino">
+            <div class="details">
+                <div class="details-sub">
+                    <h5>Cappuccino</h5>
+                </div>
+                <p>Similar to a latte, but with equal parts espresso, steamed milk, and milk foam. Often topped with a sprinkle of cocoa powder or cinnamon.</p>
+                <button onclick="location.href='cuppacino.html'">Explore</button>
+            </div>
+        </div>
+
+        <!-- Coffee Item 6 -->
+        <div class="coffee-items">
+            <img src="c6.webp" alt="Americano">
+            <div class="details">
+                <div class="details-sub">
+                    <h5>Americano</h5>
+                </div>
+                <p>Made by adding hot water to an espresso shot, resulting in a coffee similar to drip but with a richer flavor.</p>
+                <button onclick="location.href='americano.html'">Explore</button>
+            </div>
+        </div>
+    </div>
+
+
+    <script>
+        function orderNow(coffeeName, coffeePrice, coffeeImage) {
+            const url = `order.html?coffee=${encodeURIComponent(coffeeName)}&price=${encodeURIComponent(coffeePrice)}&image=${encodeURIComponent(coffeeImage)}`;
+            window.location.href = url;
+        }
+    </script>
+</body>
+</html>

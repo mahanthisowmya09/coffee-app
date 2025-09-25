@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us</title>
+    <link rel="stylesheet" href="contact.css"> <!-- Link to the CSS file -->
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <a href="#" class="logo">Coffee<span>.</span></a>
+            <ul class="menu-links">
+                <li><a href="homepage.html">Home</a></li>
+                <li><a href="product.html">Testimonials</a></li>
+                <li><a href="aboutus.html">About Us</a></li>
+                <li><a href="contact.html">Contact Us</a></li>
+                <li><a href="Loginform.html">Login</a></li>
+                <li><a href="register.html">Signup</a></li>
+            </ul>
+        </nav>
+    </header>
+    <div class="form-card1">
+        <div class="form-card2">
+            <form class="form" method="POST" action="/contact">
+                <p class="form-heading">Get In Touch</p>
+
+                <div class="form-field">
+                    <input required placeholder="Name" name="name" class="input-field" type="text" />
+                </div>
+
+                <div class="form-field">
+                    <input required placeholder="Email" name="email" class="input-field" type="email" />
+                </div>
+
+                <div class="form-field">
+                    <input required placeholder="Subject" name="subject" class="input-field" type="text" />
+                </div>
+
+                <div class="form-field">
+                    <textarea required placeholder="Message" name="message" cols="30" rows="3" class="input-field"></textarea>
+                </div>
+
+                <button type="submit" class="sendMessage-btn">Send Message</button>
+            </form>
+        </div>
+    </div>
+</body>
+</html>

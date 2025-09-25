@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Settings</title>
+    <style>
+        /* Reset */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* Body Styling with Background Image */
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background: url('https://c.wallhere.com/photos/00/e5/coffee_cup-114987.jpg!d') no-repeat center center fixed;
+            background-size: cover;
+            font-family: 'Arial', sans-serif;
+        }
+
+        /* Container for settings page */
+        .settings-container {
+            background-color: rgba(255, 255, 255, 0.85); /* Slightly transparent background */
+            border-radius: 12px;
+            padding: 30px 40px;
+            width: 400px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            position: relative;
+            text-align: center;
+        }
+
+        /* Title Styling */
+        h1 {
+            font-size: 28px;
+            color: #333;
+            margin: 20px 0; /* Adjusted margin */
+        }
+
+        /* Description Text */
+        p {
+            font-size: 16px;
+            color: #555;
+            line-height: 1.5;
+            margin-bottom: 30px;
+        }
+
+        /* Button container at the top of the settings container */
+        .top-buttons {
+            display: flex;
+            justify-content: flex-end; /* Align buttons to the right */
+            gap: 10px;
+            margin-bottom: 20px; /* Space between buttons and title */
+        }
+
+        /* Button Styles */
+        .btn {
+            padding: 8px 16px;
+            border: none;
+            border-radius: 5px;
+            color: #fff;
+            font-size: 14px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+            text-decoration: none;
+        }
+
+        .btn-update {
+            background-color: #5a67d8;
+        }
+
+        .btn-delete {
+            background-color: #e53e3e;
+        }
+
+        .btn-update:hover {
+            background-color: #4c51bf;
+        }
+
+        .btn-delete:hover {
+            background-color: #c53030;
+        }
+
+        /* Centered Action Buttons */
+        .action-buttons {
+            margin-top: 20px;
+        }
+
+        /* General Link Style */
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="settings-container">
+        <!-- Top buttons for Update and Delete -->
+        <div class="top-buttons">
+            <a href="/delete.html" class="btn btn-delete">UserDeletion</a>
+            <a href="/update.html" class="btn btn-update">Update</a>
+            <a href="/deletecontact.html" class="btn btn-delete">ContactDeletion</a>
+        </div>
+
+        <!-- Settings Content -->
+        <h1>Account Settings</h1>
+        <p>Manage your account settings and preferences. You can update your profile information or delete your account entirely.</p>
+        
+        <!-- Action button to go back to home -->
+        <div class="action-buttons">
+            <a href="/homepage.html" class="btn btn-update">Go Back to Home</a>
+        </div>
+    </div>
+</body>
+</html>

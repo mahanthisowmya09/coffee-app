@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Latte</title>
+    <link rel="stylesheet" href="latte.css"> <!-- Link to the CSS file -->
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <a href="#" class="logo">Coffee<span>.</span></a>
+            <ul class="menu-links">
+                <li><a href="homepage.html">Home</a></li>
+                <li><a href="product.html">Products</a></li>
+                <li><a href="ristretto.html">Testimonials</a></li>
+                <li><a href="aboutus.html">About Us</a></li>
+                <li><a href="contact.html">Contact Us</a></li>
+                <li><a href="Loginform.html">Login</a></li>
+                <li><a href="register.html">Sign Up</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="heading">
+        <h1>Latte</h1>
+    </div>
+
+    <div class="cards">
+        <div class="image">
+            <img src="l1.jpg" height="400" width="400" alt="Latte Image 1">
+            <div class="details">
+                <h5 class="price">₹ 800</h5>
+                <button onclick="orderNow('Latte 1', '₹ 400', 'l1.jpg')">Order Now</button>
+            </div>
+        </div>
+
+        <div class="image">
+            <img src="l2.jpeg" width="300" height="300" alt="Latte Image 2">
+            <div class="details">
+                <h5 class="price">₹ 400</h5>
+                <button onclick="orderNow('Latte 2', '₹ 400', 'l2.jpeg')">Order Now</button>
+            </div>
+        </div>
+        
+        <div class="image">
+            <img src="l3.webp" width="300" height="300" alt="Latte Image 3">
+            <div class="details">
+                <h5 class="price">₹ 400</h5>
+                <button onclick="orderNow('Latte 3', '₹ 400', 'l3.webp')">Order Now</button>
+            </div>
+        </div>
+        
+        <div class="image">
+            <img src="l4.jpeg" width="300" height="300" alt="Latte Image 4">
+            <div class="details">
+                <h5 class="price">₹ 400</h5>
+                <button onclick="orderNow('Latte 4', '₹ 400', 'l4.jpeg')">Order Now</button>
+            </div>
+        </div>
+    </div>
+    
+    <div class="cards">
+        <div class="image">
+            <img src="l5.jpeg" height="300" width="400" alt="Latte Image 5">
+            <div class="details">
+                <h5 class="price">₹ 400</h5>
+                <button onclick="orderNow('Latte 5', '₹ 400', 'l5.jpeg')">Order Now</button>
+            </div>
+        </div>
+        
+        <div class="image">
+            <img src="l6.avif" height="300" width="400" alt="Latte Image 6">
+            <div class="details">
+                <h5 class="price">₹ 400</h5>
+                <button onclick="orderNow('Latte 6', '₹ 400', 'l6.avif')">Order Now</button>
+            </div>
+        </div>
+        
+        <div class="image">
+            <img src="l7.jpg" height="300" width="300" alt="Latte Image 7">
+            <div class="details">
+                <h5 class="price">₹ 400</h5>
+                <button onclick="orderNow('Latte 7', '₹ 400', 'l7.jpg')">Order Now</button>
+            </div>
+        </div>
+        
+        <div class="image">
+            <img src="l8.jpeg" height="300" width="400" alt="Latte Image 8">
+            <div class="details">
+                <h5 class="price">₹ 400</h5>
+                <button onclick="orderNow('Latte 8', '₹ 400', 'l8.jpeg')">Order Now</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function orderNow(coffeeName, price, imageUrl) {
+            // Retrieve existing orders from local storage
+            let orders = JSON.parse(localStorage.getItem('orders')) || [];
+            
+            // Add new order details
+            orders.push({ name: coffeeName, price: price, image: imageUrl });
+            
+            // Save updated orders to local storage
+            localStorage.setItem('orders', JSON.stringify(orders));
+            
+            // Redirect to order.html
+            window.location.href = "order.html";
+        }
+    </script>
+</body>
+</html>

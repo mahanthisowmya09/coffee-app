@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard</title>
+    <style>
+        /* Reset */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* Body Styling with Background Image */
+        body {
+            font-family: 'Arial', sans-serif;
+            background: url('https://png.pngtree.com/thumb_back/fw800/background/20230411/pngtree-coffee-caffeine-refreshing-background-image_2296625.jpg') no-repeat center center fixed;
+            background-size: cover;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            color: #333;
+        }
+
+        /* Admin Container */
+        .admin-container {
+            background-color: rgba(255, 255, 255, 0.9); /* Slightly transparent background */
+            border-radius: 12px;
+            padding: 40px;
+            width: 400px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+            text-align: center;
+        }
+
+        /* Title Styling */
+        h1 {
+            font-size: 32px;
+            margin-bottom: 20px;
+        }
+
+        /* Navigation Links */
+        .nav-links {
+            margin: 20px 0;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        /* Link Styles */
+        .nav-link {
+            padding: 10px 15px;
+            background-color: #5a67d8; /* Primary color for links */
+            color: white;
+            border: none;
+            border-radius: 5px;
+            text-decoration: none;
+            transition: background-color 0.3s ease;
+        }
+
+        .nav-link:hover {
+            background-color: #4c51bf; /* Darker shade on hover */
+        }
+
+        /* Additional Information Section */
+        .info {
+            margin-top: 20px;
+            font-size: 16px;
+            color: #555;
+            line-height: 1.5;
+        }
+
+        /* Footer Styling */
+        footer {
+            margin-top: 30px;
+            font-size: 14px;
+            color: #777;
+        }
+    </style>
+</head>
+<body>
+    <div class="admin-container">
+        <h1>Admin Dashboard</h1>
+        <div class="nav-links">
+            <a href="displayall.html" class="nav-link">User Management</a>
+            <a href="/displayall1" class="nav-link">Contact Management</a>
+            <a href="homepage.html" class="nav-link">Logout</a>
+        </div>
+        <div class="info">
+           
+        </div>
+    </div>
+    <footer>
+        <p>&copy; Cafteria</p>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,202 @@
+body {
+    background: url('https://t4.ftcdn.net/jpg/06/91/05/19/360_F_691051962_GFhQPOAXABmf7l706q89b2PFh6FnB1kI.jpg') no-repeat center center fixed;
+    background-size: cover;
+    margin: 0;
+    font-family: 'Arial', sans-serif;
+    color: #333; /* Changed text color for better readability */
+}
+
+header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: 20px;
+    background: rgba(34, 126, 149, 0.8); /* Slightly darker for better contrast */
+    z-index: 1000;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2); /* Added shadow for depth */
+}
+
+.navbar {
+    display: flex;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+    justify-content: space-between;
+}
+
+.navbar .logo {
+    color: #fff; /* Changed logo color to white for contrast */
+    font-size: 2.1rem;
+    font-weight: 600;
+    letter-spacing: 1px; /* Slightly increased spacing */
+}
+
+.navbar .logo span {
+    color: #c06b3e; /* Maintained original color */
+}
+
+.navbar .menu-links {
+    display: flex;
+    gap: 40px;
+}
+
+.navbar a {
+    color: #ffffff; /* Changed link color to white */
+    text-decoration: none;
+    transition: color 0.2s ease, transform 0.2s; /* Added transform on hover */
+}
+
+.navbar a:hover {
+    color: rgba(26, 226, 159, 0.8);
+    transform: scale(1.05); /* Slightly enlarges on hover */
+}
+
+.container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    padding-top: 100px; /* Adjusted to prevent overlap with fixed header */
+}
+
+.form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px; /* Increased gap for better spacing */
+    max-width: 400px; /* Slightly increased max-width for a more spacious form */
+    background-color: rgba(255, 255, 255, 0.95); /* Slightly more opaque background */
+    padding: 25px; /* Increased padding for a more open feel */
+    border-radius: 20px;
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2); /* Enhanced shadow for depth */
+    position: relative;
+}
+
+.title {
+    font-size: 32px; /* Increased font size for emphasis */
+    color: royalblue;
+    font-weight: 600;
+    letter-spacing: -1px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    padding-left: 35px; /* Increased padding for better spacing */
+}
+
+.title::before, .title::after {
+    position: absolute;
+    content: "";
+    height: 16px;
+    width: 16px;
+    border-radius: 50%;
+    left: 0;
+    background-color: royalblue;
+}
+
+.title::before {
+    width: 18px;
+    height: 18px;
+}
+
+.title::after {
+    width: 18px;
+    height: 18px;
+    animation: pulse 1s linear infinite;
+}
+
+.message, .signin {
+    color: rgba(88, 87, 87, 0.8);
+    font-size: 15px; /* Increased font size for readability */
+    text-align: center; /* Centered message text */
+}
+
+.signin {
+    text-align: center;
+}
+
+.signin a {
+    color: royalblue;
+    font-weight: 600; /* Slightly bolder for emphasis */
+}
+
+.signin a:hover {
+    text-decoration: underline royalblue;
+}
+
+.flex {
+    display: flex;
+    width: 100%;
+    gap: 10px; /* Increased gap for spacing */
+}
+
+.form label {
+    position: relative;
+}
+
+.form label .input {
+    width: 100%;
+    padding: 12px 10px; /* Increased padding for input fields */
+    outline: 0;
+    border: 1px solid rgba(105, 105, 105, 0.5); /* More visible border */
+    border-radius: 10px;
+    transition: border-color 0.2s; /* Smooth transition for border color */
+}
+
+.form label .input + span {
+    position: absolute;
+    left: 10px;
+    top: 15px;
+    color: grey;
+    font-size: 0.9em;
+    cursor: text;
+    transition: 0.3s ease;
+}
+
+.form label .input:placeholder-shown + span {
+    top: 15px;
+    font-size: 0.9em;
+}
+
+.form label .input:focus + span,
+.form label .input:valid + span {
+    top: 30px;
+    font-size: 0.7em;
+    font-weight: 600;
+}
+
+.form label .input:focus {
+    border-color: royalblue; /* Change border color on focus */
+}
+
+.form label .input:valid + span {
+    color: green;
+}
+
+.submit {
+    border: none;
+    outline: none;
+    background-color: royalblue;
+    padding: 12px; /* Increased padding for button */
+    border-radius: 10px;
+    color: #fff;
+    font-size: 18px; /* Increased font size for button */
+    font-weight: bold; /* Bold text for button */
+    transform: .3s ease;
+    cursor: pointer; /* Pointer cursor on hover */
+}
+
+.submit:hover {
+    background-color: rgb(56, 90, 194);
+    transform: scale(1.05); /* Slightly enlarges on hover */
+}
+
+@keyframes pulse {
+    from {
+        transform: scale(0.9);
+        opacity: 1;
+    }
+    to {
+        transform: scale(1.8);
+        opacity: 0;
+    }
+}

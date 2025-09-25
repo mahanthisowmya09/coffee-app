@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order Coffee</title>
+    <style>
+        /* General Reset */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        /* Background and Layout */
+        body {
+            background-color: #f9f9f9;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        /* Order Form Container */
+        .order-container {
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            padding: 20px;
+            width: 350px;
+            text-align: center;
+        }
+
+        /* Heading */
+        h2 {
+            color: #333;
+            margin-bottom: 20px;
+        }
+
+        /* Table Styling */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        td {
+            padding: 10px;
+            vertical-align: middle;
+        }
+
+        /* Input and Select Fields */
+        input[type="text"],
+        select {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+
+        /* Submit Button */
+        button {
+            background-color: #4CAF50;
+            color: white;
+            padding: 10px;
+            border: none;
+            border-radius: 5px;
+            width: 100%;
+            cursor: pointer;
+            margin-top: 15px;
+        }
+
+        button:hover {
+            background-color: #45a049;
+        }
+    </style>
+</head>
+<body>
+    <div class="order-container">
+        <h2>Order Your Coffee</h2>
+        <form id="orderForm" action="/order" method="POST">
+            <table>
+                <tr>
+                    <td><label for="username">Username:</label></td>
+                    <td><input type="text" id="username" name="username" required></td>
+                </tr>
+                <tr>
+                    <td><label for="coffee-item">Coffee Item:</label></td>
+                    <td>
+                        <select id="coffee-item" name="coffee-item" required>
+                            <option value="" disabled selected>Select your coffee</option>
+                            <option value="Espresso" data-price="300">Espresso</option>
+                            <option value="Cappuccino" data-price="450">Cappuccino</option>
+                            <option value="Latte" data-price="400">Latte</option>
+                            <option value="Ristretto" data-price="350">Ristretto</option>
+                            <option value="Cortado" data-price="500">Cortado</option>
+                            <option value="Americano" data-price="250">Americano</option>
+                        </select>
+                    </td>
+                </tr>
+                <tr>
+                    <td><label for="price">Price (₹):</label></td>
+                    <td><input type="text" id="price" name="price" required readonly></td>
+                </tr>
+                <tr>
+                    <td><label for="payment">Payment:</label></td>
+                    <td>
+                        <select id="payment" name="payment" required>
+                            <option value="Cash">Cash</option>
+                        </select>
+                    </td>
+                </tr>
+            </table>
+            <button type="submit">Place Order</button>
+        </form>
+    </div>
+
+    <script>
+        // Function to update the price based on the selected coffee item
+        function updatePrice() {
+            const coffeeSelect = document.getElementById('coffee-item');
+            const priceInput = document.getElementById('price');
+            const selectedOption = coffeeSelect.options[coffeeSelect.selectedIndex];
+            const price = selectedOption.getAttribute('data-price'); // Get the price from data attribute
+
+            // Set the price input value only if the price exists
+            priceInput.value = price ? price : ''; // Update price field
+        }
+
+        // Add event listener to update price when coffee item selection changes
+        document.getElementById('coffee-item').addEventListener('change', updatePrice);
+
+        // Set the initial price on page load
+        window.onload = updatePrice;
+
+        // Handle form submission with fetch
+        document.getElementById('orderForm').addEventListener('submit', async (event) => {
+            event.preventDefault(); // Prevent the default form submission
+
+            // Capture form data
+            const orderData = {
+                username: document.getElementById('username').value,
+                coffeeitem: document.getElementById('coffee-item').value,
+                price: document.getElementById('price').value,
+                payment: document.getElementById('payment').value,
+            };
+
+            try {
+                const response = await fetch('/placeOrder', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(orderData),
+                });
+
+                if (response.ok) {
+                    alert("Order placed successfully!");
+                    document.getElementById('orderForm').reset();
+                    updatePrice();
+                } else {
+                    alert("Error placing order. Please try again.");
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                alert("Network error. Please check your connection.");
+            }
+        });
+    </script>
+</body>
+</html>

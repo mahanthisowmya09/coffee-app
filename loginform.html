@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login Form</title>
+    <link rel="stylesheet" href="loginform.css"> <!-- Link to the CSS file -->
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <a href="#" class="logo">Coffee<span>.</span></a>
+            <ul class="menu-links">
+                <li><a href="warning.html">Home</a></li>
+                <li><a href="product.html">Testimonials</a></li>
+                <li><a href="aboutus.html">About Us</a></li>
+                <li><a href="contact.html">Contact Us</a></li>
+                <li><a href="loginform.html">Login</a></li>
+                <li><a href="register.html">Signup</a></li>
+            </ul>
+        </nav>
+    </header>
+    <div class="wrapper">
+        <form action="/login" method="POST">
+            <h1>Login</h1>
+            <div class="input-box">
+                <input type="text" name="username" placeholder="Username" required> <!-- Added name attribute -->
+                <i class="fas fa-user"></i> 
+            </div>
+            <div class="input-box">
+                <input type="password" name="password" placeholder="Password" required> <!-- Added name attribute -->
+                <i class="fas fa-lock"></i> 
+            </div>
+            <button type="submit" class="btn">Login</button>
+            <div class="registration-link">
+                <p>Don't have an account? <a href="register.html">Register</a></p>
+            </div>
+        </form>
+    </div>
+</body>
+</html>

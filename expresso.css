@@ -1,0 +1,122 @@
+* {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: url('https://png.pngtree.com/thumb_back/fh260/back_our/20190619/ourmid/pngtree-fancy-coffee-background-material-image_134209.jpg');
+    background-size: cover;
+    font-family: 'Poppins', sans-serif;
+    color: #333;
+}
+
+header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: 20px;
+    background: rgba(206, 26, 179, 0.7);
+    z-index: 1000;
+}
+
+.navbar {
+    display: flex;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+    justify-content: space-between;
+}
+
+.navbar .logo {
+    color: #050b0c;
+    font-size: 2.1rem;
+    font-weight: 600;
+}
+
+.navbar .logo span {
+    color: #c06b3e;
+}
+
+.navbar .menu-links {
+    display: flex;
+    gap: 40px;
+}
+
+.navbar a {
+    color: #020908;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.navbar a:hover {
+    color: rgba(26, 226, 159, 0.733);
+}
+
+.heading {
+    background: linear-gradient(135deg, #e39d2d, #6585f0);
+    color: hsl(0, 81%, 4%);
+    padding: 30px 0;
+    text-align: center;
+    border-radius: 25px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+    margin-top: 80px;
+    margin-left: 50px;
+    margin-right: 50px;
+}
+
+.heading h1 {
+    font-weight: 500;
+    font-size: 32px;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.cards {
+    display: flex;
+    justify-content: center;
+    flex-wrap: 500%;
+    gap: 20px;
+    padding: 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.image {
+    width: 280px;
+    border-radius: 5px;
+    overflow: hidden;
+    background: #ffffffce;
+    box-shadow: 0 3px 6px rgba(0, 0, 0, 0.1);
+}
+
+.image img {
+    width: 100%;
+    display: block;
+}
+
+.details {
+    padding: 10px;
+    text-align: center;
+}
+
+.details .price {
+    margin-bottom: 10px;
+    font-size: 18px;
+}
+
+button {
+    background-color: white;
+    border: 1px solid black;
+    padding: 5px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: black;
+    color: white;
+    transition: background-color 0.5s, color 0.5s;
+}

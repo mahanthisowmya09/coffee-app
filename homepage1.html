@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Coffee Shop</title>
+    <link rel="stylesheet" href="homepage1.css"> 
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <a href="homepage1.html" class="logo">Coffee<span>.</span></a> <!-- Updated link to go back to homepage route -->
+            <ul class="menu-links">
+                <li><a href="homepage1.html">Home</a></li>
+                <li><a href="/product">Testimonials</a></li> <!-- Product page link as per server route -->
+                <li><a href="aboutus.html">About Us</a></li>
+                <li><a href="contact.html">Contact Us</a></li>
+                <li><a href="loginform.html">Login</a></li>
+                <li><a href="register.html">Signup</a></li>
+                <li><a href="settings.html" style="color: white; font-weight: bold;">Settings</a></li>
+                <li><a href="adminlogin.html" style="color: white; font-weight: bold;">Admin</a></li>
+            </ul>
+        </nav>
+    </header>
+    <form action="/homepage1" method="POST">
+    <!-- Home Section -->
+    <section id="home">
+        <div class="content">
+            <h1>Welcome to Coffee Bliss</h1>
+            <p>
+                Discover the finest coffee beans and artisanal brews crafted to perfection.
+                Start your day with a fresh cup that invigorates your senses.
+            </p>
+            <button onclick="location.href='/product'">Explore Our Menu</button> <!-- Server route for product page -->
+        </div>
+    </section>
+    </form>
+</body>
+</html>

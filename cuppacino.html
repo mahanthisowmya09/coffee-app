@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cappuccino</title>
+    <link rel="stylesheet" href="cuppacino.css"> <!-- Link to external CSS file -->
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <a href="#" class="logo">Coffee<span>.</span></a>
+            <ul class="menu-links">
+                <li><a href="cafe.html">Home</a></li>
+                <li><a href="product.html">Products</a></li>
+                <li><a href="aboutus.html">About Us</a></li>
+                <li><a href="contact.html">Contact Us</a></li>
+                <li><a href="Loginform.html">Login</a></li>
+                <li><a href="register.html">Sign Up</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="heading">
+        <h1>Cappuccino</h1>
+    </div>
+
+    <div class="cards">
+        <div class="image">
+            <img src="u1.jpeg" height="300" width="400" alt="Cappuccino Image 1">
+            <div class="details">
+                <h5 class="price">Rs: 450</h5> <!-- Updated price -->
+                <button onclick="orderNow('Cappuccino 1', 'Rs: 450', 'u1.jpeg')">Order Now</button>
+            </div>
+        </div>
+
+        <div class="image">
+            <img src="u2.jpg" width="300" height="300" alt="Cappuccino Image 2">
+            <div class="details">
+                <h5 class="price">Rs: 450</h5> <!-- Updated price -->
+                <button onclick="orderNow('Cappuccino 2', 'Rs: 450', 'u2.jpg')">Order Now</button>
+            </div>
+        </div>
+        
+        <div class="image">
+            <img src="u3.webp" width="300" height="300" alt="Cappuccino Image 3">
+            <div class="details">
+                <h5 class="price">Rs: 450</h5> <!-- Updated price -->
+                <button onclick="orderNow('Cappuccino 3', 'Rs: 450', 'u3.webp')">Order Now</button>
+            </div>
+        </div>
+        
+        <div class="image">
+            <img src="u4.jpeg" width="300" height="300" alt="Cappuccino Image 4">
+            <div class="details">
+                <h5 class="price">Rs: 450</h5> <!-- Updated price -->
+                <button onclick="orderNow('Cappuccino 4', 'Rs: 450', 'u4.jpeg')">Order Now</button>
+            </div>
+        </div>
+    </div>
+    
+    <div class="cards">
+        <div class="image">
+            <img src="u5.webp" height="300" width="400" alt="Cappuccino Image 5">
+            <div class="details">
+                <h5 class="price">Rs: 450</h5> <!-- Updated price -->
+                <button onclick="orderNow('Cappuccino 5', 'Rs: 450', 'u5.webp')">Order Now</button>
+            </div>
+        </div>
+        
+        <div class="image">
+            <img src="u6.jpeg" height="300" width="400" alt="Cappuccino Image 6">
+            <div class="details">
+                <h5 class="price">Rs: 450</h5> <!-- Updated price -->
+                <button onclick="orderNow('Cappuccino 6', 'Rs: 450', 'u6.jpeg')">Order Now</button>
+            </div>
+        </div>
+        
+        <div class="image">
+            <img src="u7.jpeg" height="300" width="300" alt="Cappuccino Image 7">
+            <div class="details">
+                <h5 class="price">Rs: 450</h5> <!-- Updated price -->
+                <button onclick="orderNow('Cappuccino 7', 'Rs: 450', 'u7.jpeg')">Order Now</button>
+            </div>
+        </div>
+        
+        <div class="image">
+            <img src="u8.jpg" height="300" width="400" alt="Cappuccino Image 8">
+            <div class="details">
+                <h5 class="price">Rs: 450</h5> <!-- Updated price -->
+                <button onclick="orderNow('Cappuccino 8', 'Rs: 450', 'u8.jpg')">Order Now</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function orderNow(coffeeName, price, imageUrl) {
+            // Retrieve existing orders from local storage
+            let orders = JSON.parse(localStorage.getItem('orders')) || [];
+            
+            // Add new order details
+            orders.push({ name: coffeeName, price: price, image: imageUrl });
+            
+            // Save updated orders to local storage
+            localStorage.setItem('orders', JSON.stringify(orders));
+            
+            // Redirect to order.html
+            window.location.href = "order.html";
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Orders</title>
+    <style>
+        /* Background and basic styling */
+        body {
+            background-image: url('your-background-image.jpg'); /* Replace with your background image URL */
+            background-size: cover;
+            background-attachment: fixed;
+            background-position: center;
+            font-family: Arial, sans-serif;
+            color: #fff;
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* Center content and add subtle shadow */
+        .order-details {
+            text-align: center;
+            padding: 20px;
+            background: rgba(0, 0, 0, 0.6);
+            border-radius: 12px;
+            width: 80%;
+            max-width: 1200px;
+            margin: 60px auto;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Title styling */
+        .order-details h1 {
+            margin-bottom: 30px;
+            font-size: 2.8em;
+            color: #ffcc00;
+        }
+
+        /* Back button styling */
+        .back-button {
+            margin-bottom: 20px;
+            padding: 10px 20px;
+            background-color: rgba(0, 123, 255, 0.8);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 1.2em;
+            transition: background 0.3s, transform 0.2s;
+        }
+
+        .back-button:hover {
+            background-color: rgba(0, 95, 204, 0.9);
+            transform: scale(1.05);
+        }
+
+        /* Flex container for orders */
+        .order-list {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 40px;
+            padding: 10px;
+        }
+
+        /* Order item styling */
+        .order-item {
+            max-width: 280px;
+            flex: 1 1 280px;
+            position: relative;
+            color: #fff;
+            padding: 20px;
+            border-radius: 12px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        /* Order item image styling */
+        .order-item img {
+            width: 100%;
+            height: auto;
+            border-radius: 12px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+            transition: box-shadow 0.3s ease;
+        }
+
+        /* Text styling for each item */
+        .order-item h2 {
+            font-size: 1.8em;
+            color: #ffcc00;
+            margin-top: 15px;
+        }
+        .order-item h3 {
+            font-size: 1.2em;
+            margin: 10px 0;
+            color: #ddd;
+        }
+
+        /* Hover effect */
+        .order-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Cancel and Order Now button styling */
+        .cancel-button, .ordernow-button {
+            margin-top: 15px;
+            padding: 8px 16px;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background 0.3s, transform 0.2s;
+            font-weight: bold;
+            width: 100%;
+        }
+
+        .cancel-button {
+            background-color: rgba(255, 77, 77, 0.8);
+        }
+
+        .cancel-button:hover {
+            background-color: rgba(204, 0, 0, 0.9);
+            transform: scale(1.05);
+        }
+
+        .ordernow-button {
+            background-color: rgba(0, 204, 102, 0.8);
+            margin-top: 10px;
+        }
+
+        .ordernow-button:hover {
+            background-color: rgba(0, 153, 76, 0.9);
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="order-details">
+        <h1>Your Orders</h1>
+        <button class="back-button" onclick="goBack()">Back to Products</button>
+        <div id="orderList" class="order-list"></div>
+    </div>
+
+    <script>
+        function displayOrders() {
+            const orders = JSON.parse(localStorage.getItem('orders')) || [];
+            const orderList = document.getElementById('orderList');
+            orderList.innerHTML = '';
+
+            if (orders.length === 0) {
+                orderList.innerHTML = '<h2>No orders placed yet.</h2>';
+                return;
+            }
+
+            // Loop through orders and create order details with cancel and order now buttons
+            orders.forEach((order, index) => {
+                const orderDiv = document.createElement('div');
+                orderDiv.className = 'order-item';
+
+                const imageSrc = order.image || 'placeholder-image.jpg'; // Default placeholder image
+                const formattedPrice = `₹${order.price}`; // Display price in INR
+
+                orderDiv.innerHTML = `
+                    <img src="${imageSrc}" alt="${order.name}">
+                    <h2>${order.name}</h2>
+                    <h3>${formattedPrice}</h3>
+                    <button class="cancel-button" onclick="cancelOrder(${index})">Cancel</button>
+                    <button class="ordernow-button" onclick="ordernow(${index})">Order Now</button>
+                `;
+                orderList.appendChild(orderDiv);
+            });
+        }
+
+        // Function to cancel an order
+        function cancelOrder(index) {
+            const orders = JSON.parse(localStorage.getItem('orders')) || [];
+            orders.splice(index, 1);
+            localStorage.setItem('orders', JSON.stringify(orders));
+            displayOrders();
+        }
+
+        // Function to redirect to order1.html after placing order
+        function ordernow(index) {
+            alert("Order placed successfully!");
+            window.location.href = "order1.html";
+        }
+
+        // Function to go back to the product page
+        function goBack() {
+            window.location.href = "product.html";
+        }
+
+        // Display orders on page load
+        window.onload = displayOrders;
+    </script>
+
+</body>
+</html>
